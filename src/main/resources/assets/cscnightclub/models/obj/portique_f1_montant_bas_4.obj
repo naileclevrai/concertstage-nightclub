@@ -1,0 +1,11 @@
+mtllib nightclub.mtl
+v 0.7808 0 -0.0107
+v 1.0107 0 0.2192
+v 1.0107 1 0.2192
+v 0.7808 1 -0.0107
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+usemtl goulotte
+f 1/1 2/2 3/3 4/4
