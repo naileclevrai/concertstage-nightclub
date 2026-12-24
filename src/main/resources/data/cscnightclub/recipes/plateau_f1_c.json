@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","pattern":["BB ","II ","IN "],"key":{"B":{"item":"minecraft:iron_block"},"I":{"item":"minecraft:iron_ingot"},"N":{"item":"minecraft:black_dye"}},"result":{"item":"cscnightclub:plateau_f1_c","count":1}}
