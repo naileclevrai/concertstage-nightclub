@@ -22,6 +22,10 @@ newmtl caoutchouc
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/caoutchouc
+newmtl etiquette_f1_a
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/etiquette_f1_a
 newmtl goulotte
 Ka 0 0 0
 Kd 1 1 1
