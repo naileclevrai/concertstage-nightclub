@@ -22,6 +22,10 @@ newmtl grille_fine
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/grille_fine
+newmtl noir_mat
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/noir_mat
 newmtl passe_cable
 Ka 0 0 0
 Kd 1 1 1
