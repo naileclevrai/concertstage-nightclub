@@ -34,6 +34,10 @@ newmtl platine
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/platine
+newmtl quart_tour
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/quart_tour
 newmtl soudure
 Ka 0 0 0
 Kd 1 1 1
