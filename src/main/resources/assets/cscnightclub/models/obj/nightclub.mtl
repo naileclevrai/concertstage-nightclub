@@ -6,3 +6,7 @@ newmtl acier_noir
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/acier_noir
+newmtl acier_tube
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/acier_tube
