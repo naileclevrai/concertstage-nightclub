@@ -1,0 +1,23 @@
+mtllib nightclub.mtl
+v 1 1 0
+v 1 1 1
+v 1 0 1
+v 1 0 0
+v 0 0 1
+v 0 1 1
+v 0 1 0.9062
+v 0.9062 1 0.9062
+v 0.9062 1 0
+v 0 1 0
+vt 1 1
+vt 0 1
+vt 0 0
+vt 1 0
+vt 0 0.9062
+vt 0.9062 0.9062
+vt 0.9062 0
+usemtl acier_noir
+f 1/1 2/2 3/3 4/4
+f 5/3 3/4 2/1 6/2
+usemtl tole_larmee
+f 7/5 8/6 9/7 10/3
