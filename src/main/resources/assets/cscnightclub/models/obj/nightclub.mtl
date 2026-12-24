@@ -74,6 +74,10 @@ newmtl quart_tour
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/quart_tour
+newmtl sangle
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/sangle
 newmtl soudure
 Ka 0 0 0
 Kd 1 1 1
