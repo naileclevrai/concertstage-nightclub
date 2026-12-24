@@ -22,3 +22,7 @@ newmtl passe_cable
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/passe_cable
+newmtl platine
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/platine
