@@ -2,6 +2,10 @@ newmtl acier_arete
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/acier_arete
+newmtl acier_creux
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/acier_creux
 newmtl acier_noir
 Ka 0 0 0
 Kd 1 1 1
