@@ -30,6 +30,10 @@ newmtl etiquette_f1_b
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/etiquette_f1_b
+newmtl etiquette_f1_c
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/etiquette_f1_c
 newmtl goulotte
 Ka 0 0 0
 Kd 1 1 1
