@@ -50,3 +50,7 @@ newmtl soudure
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/soudure
+newmtl tole_larmee
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/tole_larmee
