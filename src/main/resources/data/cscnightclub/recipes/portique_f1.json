@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","category":"building","pattern":["BIB","I I","BNB"],"key":{"B":{"item":"minecraft:iron_block"},"I":{"item":"minecraft:iron_ingot"},"N":{"item":"minecraft:black_dye"}},"result":{"item":"cscnightclub:portique_f1","count":1}}
