@@ -1,0 +1,54 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+}
+
+group = 'com.cscnightclub'
+version = '1.0.0'
+base { archivesName = 'cscnightclub-forge-1.20.1' }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            // PAcraft's mixins carry SRG names
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
+            mods { cscnightclub { source sourceSets.main } }
+        }
+        server { args '--nogui' }
+        gameTestServer {
+            workingDirectory project.file('gametest-run')
+            property 'forge.enabledGameTestNamespaces', 'cscnightclub'
+        }
+    }
+}
+
+repositories {
+    maven { name = 'MinecraftLibraries'; url = 'https://libraries.minecraft.net/'; metadataSources { mavenPom(); artifact() } }
+    mavenCentral()
+    maven { name = 'MinecraftForge'; url = 'https://maven.minecraftforge.net/' }
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    // Optional: the rig is also tried with real loudspeakers when copies of these two jars are in libs/. Without them that test says so and passes.
+    if (file('libs/pacraft-installe.jar').exists() && file('libs/rackworks-installe.jar').exists()) {
+        runtimeOnly fg.deobf('local:pacraft:installe')
+        runtimeOnly fg.deobf('local:rackworks:installe')
+    }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+jar {
+    from('LICENSE') { into 'META-INF' }
+    exclude '**/.*'
+    manifest { attributes 'Implementation-Title': 'Nightclub', 'Implementation-Version': project.version }
+    finalizedBy 'reobfJar'
+}
