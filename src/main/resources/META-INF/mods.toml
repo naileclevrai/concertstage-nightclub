@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="cscnightclub"
+version="1.0.0"
+displayName="Nightclub"
+authors="NailecMC"
+displayURL="https://github.com/naileclevrai/concertstage-nightclub"
+description='''
+Everything to build a nightclub: bar, lounge, DJ booth, cloakroom, lit facade, loudspeaker rig and work lights. Plain blocks, no block entities.
+'''
+
+[[dependencies.cscnightclub]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.cscnightclub]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
