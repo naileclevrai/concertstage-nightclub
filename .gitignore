@@ -1,0 +1,6 @@
+.gradle/
+build/
+run/
+gametest-run/
+__pycache__/
+libs/*.jar
