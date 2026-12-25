@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/armoire_pharmacie"},"facing=east":{"model":"cscnightclub:block/armoire_pharmacie","y":90},"facing=south":{"model":"cscnightclub:block/armoire_pharmacie","y":180},"facing=west":{"model":"cscnightclub:block/armoire_pharmacie","y":270}}}
