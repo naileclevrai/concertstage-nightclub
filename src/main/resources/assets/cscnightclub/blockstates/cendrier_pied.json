@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/cendrier_pied"},"facing=east":{"model":"cscnightclub:block/cendrier_pied","y":90},"facing=south":{"model":"cscnightclub:block/cendrier_pied","y":180},"facing=west":{"model":"cscnightclub:block/cendrier_pied","y":270}}}
