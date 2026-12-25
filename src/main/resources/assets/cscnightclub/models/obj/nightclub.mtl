@@ -110,6 +110,10 @@ newmtl club_velours_clair
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_velours_clair
+newmtl club_vert
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_vert
 newmtl etiquette_f1_a
 Ka 0 0 0
 Kd 1 1 1
