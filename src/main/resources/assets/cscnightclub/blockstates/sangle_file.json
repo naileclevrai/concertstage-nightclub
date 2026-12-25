@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/sangle_file"},"facing=east":{"model":"cscnightclub:block/sangle_file","y":90},"facing=south":{"model":"cscnightclub:block/sangle_file","y":180},"facing=west":{"model":"cscnightclub:block/sangle_file","y":270}}}
