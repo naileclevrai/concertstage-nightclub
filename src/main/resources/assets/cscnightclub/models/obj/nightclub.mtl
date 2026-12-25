@@ -158,6 +158,10 @@ newmtl grille_fine
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/grille_fine
+newmtl lueur_club_ambre
+Ka 1 1 1
+Kd 1 1 1
+map_Kd cscnightclub:block/lueur_club_ambre
 newmtl lueur_club_chaude
 Ka 1 1 1
 Kd 1 1 1
