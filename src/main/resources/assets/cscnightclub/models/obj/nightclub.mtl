@@ -70,6 +70,10 @@ newmtl club_noir_creux
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_noir_creux
+newmtl club_nuit
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_nuit
 newmtl club_velours_clair
 Ka 0 0 0
 Kd 1 1 1
