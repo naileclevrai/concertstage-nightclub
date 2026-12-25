@@ -86,6 +86,10 @@ newmtl club_noir
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_noir
+newmtl club_noir_arete
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_noir_arete
 newmtl club_noir_creux
 Ka 0 0 0
 Kd 1 1 1
