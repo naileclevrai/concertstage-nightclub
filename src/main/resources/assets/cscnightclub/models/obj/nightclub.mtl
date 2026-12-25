@@ -78,6 +78,10 @@ newmtl club_marbre
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_marbre
+newmtl club_miroir
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_miroir
 newmtl club_noir
 Ka 0 0 0
 Kd 1 1 1
