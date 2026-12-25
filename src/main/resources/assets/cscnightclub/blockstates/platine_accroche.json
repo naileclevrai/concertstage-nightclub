@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/platine_accroche"},"facing=east":{"model":"cscnightclub:block/platine_accroche","y":90},"facing=south":{"model":"cscnightclub:block/platine_accroche","y":180},"facing=west":{"model":"cscnightclub:block/platine_accroche","y":270}}}
