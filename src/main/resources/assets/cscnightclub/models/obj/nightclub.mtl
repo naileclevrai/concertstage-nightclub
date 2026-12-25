@@ -50,6 +50,10 @@ newmtl club_casier_0
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_casier_0
+newmtl club_casier_1
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_casier_1
 newmtl club_cuir
 Ka 0 0 0
 Kd 1 1 1
