@@ -42,6 +42,10 @@ newmtl club_bois_clair
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_bois_clair
+newmtl club_cuir
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_cuir
 newmtl club_laiton
 Ka 0 0 0
 Kd 1 1 1
