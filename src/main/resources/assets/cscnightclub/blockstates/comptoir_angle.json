@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/comptoir_angle"},"facing=east":{"model":"cscnightclub:block/comptoir_angle","y":90},"facing=south":{"model":"cscnightclub:block/comptoir_angle","y":180},"facing=west":{"model":"cscnightclub:block/comptoir_angle","y":270}}}
