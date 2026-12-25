@@ -66,6 +66,10 @@ newmtl club_inox
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_inox
+newmtl club_jetons
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_jetons
 newmtl club_laiton
 Ka 0 0 0
 Kd 1 1 1
