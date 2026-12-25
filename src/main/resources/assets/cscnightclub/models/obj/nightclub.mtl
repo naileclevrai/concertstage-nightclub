@@ -42,6 +42,10 @@ newmtl club_laiton_sombre
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_laiton_sombre
+newmtl club_laiton_vif
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_laiton_vif
 newmtl club_noir
 Ka 0 0 0
 Kd 1 1 1
