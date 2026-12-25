@@ -1,0 +1,12 @@
+mtllib nightclub.mtl
+v 0 0.925 0.5
+v 1 0.925 0.5
+v 1 0.7875 0.5
+v 0 0.7875 0.5
+vt 0 0.925
+vt 1 0.925
+vt 1 0.7875
+vt 0 0.7875
+usemtl club_velours_clair
+f 1/1 2/2 3/3 4/4
+f 4/4 3/3 2/2 1/1
