@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/plafonnier_perigee"},"facing=east":{"model":"cscnightclub:block/plafonnier_perigee","y":90},"facing=south":{"model":"cscnightclub:block/plafonnier_perigee","y":180},"facing=west":{"model":"cscnightclub:block/plafonnier_perigee","y":270}}}
