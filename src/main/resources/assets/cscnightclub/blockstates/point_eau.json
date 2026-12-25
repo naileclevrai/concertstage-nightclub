@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/point_eau"},"facing=east":{"model":"cscnightclub:block/point_eau","y":90},"facing=south":{"model":"cscnightclub:block/point_eau","y":180},"facing=west":{"model":"cscnightclub:block/point_eau","y":270}}}
