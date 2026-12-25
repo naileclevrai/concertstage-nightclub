@@ -34,6 +34,10 @@ newmtl caoutchouc
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/caoutchouc
+newmtl club_bois
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_bois
 newmtl club_laiton
 Ka 0 0 0
 Kd 1 1 1
