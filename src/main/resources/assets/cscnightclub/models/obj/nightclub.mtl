@@ -166,6 +166,10 @@ newmtl lueur_club_ambre
 Ka 1 1 1
 Kd 1 1 1
 map_Kd cscnightclub:block/lueur_club_ambre
+newmtl lueur_club_braise
+Ka 1 1 1
+Kd 1 1 1
+map_Kd cscnightclub:block/lueur_club_braise
 newmtl lueur_club_chaude
 Ka 1 1 1
 Kd 1 1 1
