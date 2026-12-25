@@ -46,6 +46,10 @@ newmtl club_caoutchouc
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_caoutchouc
+newmtl club_casier_0
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_casier_0
 newmtl club_cuir
 Ka 0 0 0
 Kd 1 1 1
