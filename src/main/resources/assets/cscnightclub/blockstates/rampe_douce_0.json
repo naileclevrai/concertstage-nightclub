@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/rampe_douce_0"},"facing=east":{"model":"cscnightclub:block/rampe_douce_0","y":90},"facing=south":{"model":"cscnightclub:block/rampe_douce_0","y":180},"facing=west":{"model":"cscnightclub:block/rampe_douce_0","y":270}}}
