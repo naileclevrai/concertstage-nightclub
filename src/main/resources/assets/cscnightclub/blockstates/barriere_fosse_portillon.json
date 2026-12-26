@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/barriere_fosse_portillon"},"facing=east":{"model":"cscnightclub:block/barriere_fosse_portillon","y":90},"facing=south":{"model":"cscnightclub:block/barriere_fosse_portillon","y":180},"facing=west":{"model":"cscnightclub:block/barriere_fosse_portillon","y":270}}}
