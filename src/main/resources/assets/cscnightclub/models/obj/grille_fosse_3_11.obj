@@ -1,0 +1,11 @@
+mtllib nightclub.mtl
+v 1 0 0.95
+v 0 0 0.95
+v 0 1 0.95
+v 1 1 0.95
+vt 0 0
+vt 1 0
+vt 1 1
+vt 0 1
+usemtl club_maille_ajouree
+f 1/1 2/2 3/3 4/4
