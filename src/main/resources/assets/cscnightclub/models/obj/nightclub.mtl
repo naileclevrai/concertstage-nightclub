@@ -130,6 +130,10 @@ newmtl club_verre_ambre
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_verre_ambre
+newmtl club_verre_bleu
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_verre_bleu
 newmtl club_verre_clair
 Ka 0 0 0
 Kd 1 1 1
