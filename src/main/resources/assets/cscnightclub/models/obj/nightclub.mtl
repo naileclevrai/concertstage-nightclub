@@ -146,6 +146,10 @@ newmtl club_verre_rouge
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_verre_rouge
+newmtl club_verre_vert
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_verre_vert
 newmtl club_vert
 Ka 0 0 0
 Kd 1 1 1
