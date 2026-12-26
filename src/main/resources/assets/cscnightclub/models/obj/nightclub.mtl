@@ -198,6 +198,10 @@ newmtl lueur_club_chaude
 Ka 1 1 1
 Kd 1 1 1
 map_Kd cscnightclub:block/lueur_club_chaude
+newmtl lueur_club_onyx
+Ka 1 1 1
+Kd 1 1 1
+map_Kd cscnightclub:block/lueur_club_onyx
 newmtl noir_mat
 Ka 0 0 0
 Kd 1 1 1
