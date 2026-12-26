@@ -106,6 +106,10 @@ newmtl club_nuit
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_nuit
+newmtl club_papier
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_papier
 newmtl club_plaque_eau
 Ka 0 0 0
 Kd 1 1 1
