@@ -150,6 +150,10 @@ newmtl club_plaque_4
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_plaque_4
+newmtl club_plaque_5
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_plaque_5
 newmtl club_plaque_eau
 Ka 0 0 0
 Kd 1 1 1
