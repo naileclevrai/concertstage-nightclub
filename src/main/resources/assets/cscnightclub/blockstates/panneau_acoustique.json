@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/panneau_acoustique"},"facing=east":{"model":"cscnightclub:block/panneau_acoustique","y":90},"facing=south":{"model":"cscnightclub:block/panneau_acoustique","y":180},"facing=west":{"model":"cscnightclub:block/panneau_acoustique","y":270}}}
