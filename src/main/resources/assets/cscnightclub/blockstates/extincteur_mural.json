@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/extincteur_mural"},"facing=east":{"model":"cscnightclub:block/extincteur_mural","y":90},"facing=south":{"model":"cscnightclub:block/extincteur_mural","y":180},"facing=west":{"model":"cscnightclub:block/extincteur_mural","y":270}}}
