@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/applique_eclipse"},"facing=east":{"model":"cscnightclub:block/applique_eclipse","y":90},"facing=south":{"model":"cscnightclub:block/applique_eclipse","y":180},"facing=west":{"model":"cscnightclub:block/applique_eclipse","y":270}}}
