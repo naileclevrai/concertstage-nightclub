@@ -1,0 +1,1 @@
+{"variants":{"facing=north":{"model":"cscnightclub:block/applique_rasante"},"facing=east":{"model":"cscnightclub:block/applique_rasante","y":90},"facing=south":{"model":"cscnightclub:block/applique_rasante","y":180},"facing=west":{"model":"cscnightclub:block/applique_rasante","y":270}}}
