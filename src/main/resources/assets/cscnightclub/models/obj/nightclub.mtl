@@ -70,6 +70,10 @@ newmtl club_dalle
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_dalle
+newmtl club_face_cachee
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_face_cachee
 newmtl club_feutre
 Ka 0 0 0
 Kd 1 1 1
