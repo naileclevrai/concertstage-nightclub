@@ -66,6 +66,10 @@ newmtl club_cuir_clair
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_cuir_clair
+newmtl club_dalle
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_dalle
 newmtl club_glace
 Ka 0 0 0
 Kd 1 1 1
