@@ -178,6 +178,10 @@ newmtl club_plaque_eau
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_plaque_eau
+newmtl club_rouge
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_rouge
 newmtl club_terre
 Ka 0 0 0
 Kd 1 1 1
