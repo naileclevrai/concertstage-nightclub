@@ -1,0 +1,27 @@
+mtllib nightclub.mtl
+v 0 0 0.7875
+v 0 1 0.7875
+v 1 1 0.7875
+v 1 0 0.7875
+v 0 0 0.9625
+v 0 1 0.9625
+v 1 1 0.9625
+v 1 0 0.9625
+v 0 0 0.775
+v 0 1 0.775
+v 1 1 0.775
+v 1 0 0.775
+vt 1 0
+vt 1 1
+vt 0 1
+vt 0 0
+vt 0.75 0.1656
+vt 0.75 0.5188
+vt 0.25 0.5188
+vt 0.25 0.1656
+usemtl club_laiton
+f 1/1 2/2 3/3 4/4
+usemtl club_noir_creux
+f 5/1 6/2 7/3 8/4
+usemtl lueur_club_affiche_0
+f 9/5 10/6 11/7 12/8
