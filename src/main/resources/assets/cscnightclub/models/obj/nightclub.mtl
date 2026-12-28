@@ -278,6 +278,10 @@ newmtl lueur_club_couronne
 Ka 1 1 1
 Kd 1 1 1
 map_Kd cscnightclub:block/lueur_club_couronne
+newmtl lueur_club_lune
+Ka 1 1 1
+Kd 1 1 1
+map_Kd cscnightclub:block/lueur_club_lune
 newmtl lueur_club_onyx
 Ka 1 1 1
 Kd 1 1 1
