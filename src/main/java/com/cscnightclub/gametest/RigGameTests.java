@@ -234,6 +234,21 @@ public final class RigGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "vide", batch = "rig") public static void everyStateIsSound(GameTestHelper h) {
+        BlockPos a = h.absolutePos(new BlockPos(3, 2, 3));
+        Nightclub.BLOCKS.forEach((id, b) -> {
+            if (!(b instanceof PartBlock) && !(b instanceof DecorBlock)) return; // solidBlocksAreSolid and ServiceGameTests look at those
+            h.assertTrue(b.getStateDefinition().getPossibleStates().size() <= 128, id + " has too many states");
+            for (BlockState s : b.getStateDefinition().getPossibleStates()) {
+                h.assertTrue(!s.hasBlockEntity(), id + " keeps data");
+                h.assertTrue(!s.isSolidRender(h.getLevel(), a), id + " hides its neighbours");
+                h.assertTrue(!s.getShape(h.getLevel(), a).isEmpty(), id + " cannot be aimed at");
+                h.assertTrue(b instanceof PartBlock || s.hasProperty(DecorBlock.FACING), id + " has no front");
+            }
+        });
+        h.succeed();
+    }
+
     // ---- the real loudspeakers
     private record Stack(String rig, int up, boolean turned, String... boxes) {}
     private static final Stack[] STACKS = {new Stack("portique_f1", 0, true, "f221", "f221"), new Stack("portique_f1", 4, true, "ds15", "ds210"), new Stack("support_f1_dj", 1, false, "res2"), new Stack("plateau_f1_c", 1, true, "res2"), new Stack("niche_f1_c", 1, false, "f218")};
