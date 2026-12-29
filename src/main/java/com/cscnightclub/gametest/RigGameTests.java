@@ -494,6 +494,16 @@ public final class RigGameTests {
         });
     }
 
+    /** The two monitors of the booth, as the plan turns them: 10 degrees either way of their stand. */
+    @GameTest(template = "grande", batch = "enceintes", timeoutTicks = 200) public static void monitorsTurnedToTheDj(GameTestHelper h) {
+        if (!ModList.get().isLoaded("pacraft")) {
+            System.out.println("[F1] PAcraft absent : essai avec les enceintes NON FAIT");
+            h.succeed();
+            return;
+        }
+        monitor(h, player(h), 0);
+    }
+
     private static void monitor(GameTestHelper h, FakePlayer p, int turn) {
         empty(h);
         if (turn == 2) {
