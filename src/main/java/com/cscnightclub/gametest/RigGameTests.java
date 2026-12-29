@@ -179,6 +179,24 @@ public final class RigGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "grande", batch = "rig") public static void hangersClimbToTheRoof(GameTestHelper h) {
+        FakePlayer p = player(h);
+        Item item = Nightclub.ITEMS.get("suspente_f1");
+        Ensemble e = Nightclub.ENSEMBLES.get("suspente_f1");
+        empty(h);
+        h.assertTrue(!click(h, p, item, 1, AT.below(), Direction.UP, 0) && count(h) == 0, "hangers stood on the floor");
+        BlockPos at = put(h, p, "portique_f1", Direction.NORTH), steel = at.offset(Nightclub.ENSEMBLES.get("portique_f1").cells.get(0).at());
+        for (BlockPos q : BlockPos.betweenClosed(4, AT.getY() + 12, 4, 10, AT.getY() + 12, 10)) h.setBlock(q, Blocks.IRON_BLOCK);
+        for (int i = 0; i < 4; i++) {
+            h.assertTrue(click(h, p, item, 1, steel, Direction.UP, 123), "level " + i + " refused");
+            BlockState s = h.getBlockState(at.above(8 + i).offset(e.cells.get(0).at()));
+            h.assertTrue(s.getBlock() instanceof PartBlock b && b.ensemble == e && s.getValue(b.kind) == (i & 1) + (i == 3 ? 2 : 0), "level " + i + ": " + s);
+        }
+        h.assertTrue(!click(h, p, item, 1, steel, Direction.UP, 0), "a level went through the roof");
+        empty(h);
+        h.succeed();
+    }
+
     // ---- the real loudspeakers
     private record Stack(String rig, int up, boolean turned, String... boxes) {}
     private static final Stack[] STACKS = {new Stack("portique_f1", 0, true, "f221", "f221"), new Stack("portique_f1", 4, true, "ds15", "ds210"), new Stack("support_f1_dj", 1, false, "res2"), new Stack("plateau_f1_c", 1, true, "res2"), new Stack("niche_f1_c", 1, false, "f218")};
