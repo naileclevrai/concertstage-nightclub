@@ -55,6 +55,46 @@ public final class ServiceGameTests {
         h.assertTrue(s.use(h.getLevel(), who, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(p), Direction.NORTH, p, false)).consumesAction(), "the switch at " + p + " does nothing: " + s);
     }
 
+    @GameTest(template = "vide", batch = "service", timeoutTicks = 20000) public static void eitherSwitchLightsTheWholeRoom(GameTestHelper h) {
+        ServerLevel l = h.getLevel();
+        int r = Service.REACH;
+        BlockPos one = dark(h), two = one.offset(40, 3, 0);
+        // near, in other chunks, and at the very edge of the reach; the last one is too far for the second switch
+        List<BlockPos> near = new ArrayList<>(), all = new ArrayList<>();
+        for (BlockPos d : new BlockPos[]{new BlockPos(1, 0, 1), new BlockPos(-20, 5, 30), new BlockPos(-50, 0, -50), new BlockPos(30, 20, r)}) near.add(one.offset(d));
+        all.addAll(near);
+        all.add(one.offset(-r, 0, 0));
+        BlockPos beyond = one.offset(-r - 1, 0, 0), aside = one.offset(0, 0, -r - 1);
+        l.setBlock(one, off("service_interrupteur"), 3);
+        l.setBlock(two, off("service_interrupteur"), 3);
+        for (int i = 0; i < all.size(); i++) l.setBlock(all.get(i), off(LAMPS[i % 2]), 3);
+        for (BlockPos p : new BlockPos[]{beyond, aside}) l.setBlock(p, off("service_plafonnier"), 3);
+        press(h, one);
+        for (BlockPos p : all) h.assertTrue(lit(l, p) && l.getBlockState(p).getLightEmission(l, p) == 15, "still dark at " + p.subtract(one));
+        h.assertTrue(lit(l, one) && lit(l, two), "the two switches do not show the same thing");
+        h.assertTrue(!lit(l, beyond) && !lit(l, aside), "a lamp out of reach was lit");
+        // the light itself comes from another thread, and a test server does not wait for the clock: look until it is there
+        BlockPos by = all.get(0).above();
+        // what is pressed next, once the light has followed: off by the second, on by the second, off by the first
+        BlockPos[] next = {two, two, one};
+        int[] step = {0};
+        h.onEachTick(() -> {
+            boolean on = step[0] % 2 == 0;
+            if (step[0] > 3 || l.getBrightness(LightLayer.BLOCK, by) != (on ? 14 : 0)) return;
+            if (step[0] == 3) {
+                step[0]++;
+                System.out.println("[SERVICE] chaque interrupteur allume et eteint tout ; lumiere pres de la lampe : 14 allumee, 0 eteinte");
+                all.addAll(List.of(one, two, beyond, aside));
+                for (BlockPos p : all) l.removeBlock(p, false);
+                h.succeed();
+                return;
+            }
+            press(h, next[step[0]++]);
+            for (BlockPos p : near) h.assertTrue(lit(l, p) != on && l.getBlockState(p).getLightEmission(l, p) == (on ? 0 : 15), "press " + step[0] + " did not reach " + p.subtract(one));
+            h.assertTrue(lit(l, one) != on && lit(l, two) != on, "the two switches do not show the same thing after press " + step[0]);
+        });
+    }
+
     private static BlockState whole(Block b) { return b instanceof SlabBlock ? b.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE) : b.defaultBlockState(); }
 
     private static boolean spawns(ServerLevel l, BlockPos p, EntityType<?> t) { return NaturalSpawner.isSpawnPositionOk(SpawnPlacements.getPlacementType(t), l, p, t); }
