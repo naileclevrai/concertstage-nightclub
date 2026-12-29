@@ -126,6 +126,36 @@ public final class RigGameTests {
 
     private static boolean tooWide(Ensemble e) { return e.cells.stream().anyMatch(c -> Math.max(Math.abs(c.at().getX()), Math.abs(c.at().getZ())) > SIZE / 2 || c.at().getY() - e.lowest() >= HIGH - AT.getY()); }
 
+    /** What does not fit the usual room: the ring of the facade, 21 blocks across. */
+    @GameTest(template = "immense", batch = "rig", timeoutTicks = 200) public static void theGreatRingComesAndGoesWhole(GameTestHelper h) {
+        FakePlayer p = player(h);
+        List<String> seen = new ArrayList<>();
+        BlockPos floor = new BlockPos(12, 1, 12);
+        h.setBlock(floor, Blocks.SMOOTH_STONE);
+        AABB room = new AABB(h.absolutePos(BlockPos.ZERO), h.absolutePos(new BlockPos(25, 26, 25)));
+        for (Ensemble e : Nightclub.ENSEMBLES.values()) {
+            if (!tooWide(e)) continue;
+            seen.add(e.id);
+            BlockPos at = floor.above(1 - e.lowest());
+            for (Direction front : Direction.Plane.HORIZONTAL)
+                for (int taken : new int[]{0, e.cells.size() / 2, e.cells.size() - 1}) {
+                    h.assertTrue(click(h, p, e.item, 1, floor, Direction.UP, yaw(e, front)) && p.getMainHandItem().isEmpty(), e.id + " not placed, front " + front);
+                    for (Ensemble.Cell c : e.cells) {
+                        BlockState s = h.getBlockState(at.offset(Ensemble.turned(c.at(), front)));
+                        h.assertTrue(s.is(c.block()) && s.getValue(PartBlock.FACING) == front && s.getValue(c.block().part) == c.part(), e.id + " " + front + ": " + s + " instead of part " + c.part() + " of " + c.block());
+                    }
+                    h.getLevel().destroyBlock(h.absolutePos(at.offset(Ensemble.turned(e.cells.get(taken).at(), front))), true);
+                    for (BlockPos q : BlockPos.betweenClosed(0, 1, 0, 24, 25, 24)) h.assertTrue(q.equals(floor) || h.getBlockState(q).isAir(), e.id + " " + front + ": left behind at " + q);
+                    List<ItemEntity> d = h.getLevel().getEntitiesOfClass(ItemEntity.class, room);
+                    h.assertTrue(d.size() == 1 && d.get(0).getItem().is(e.item) && d.get(0).getItem().getCount() == 1, e.id + " " + front + " drops " + d);
+                    d.forEach(ItemEntity::discard);
+                }
+        }
+        System.out.println("[F1] grandes pieces essayees : " + seen);
+        h.assertTrue(!seen.isEmpty(), "nothing wide to try");
+        h.succeed();
+    }
+
     // ---- the real loudspeakers
     private record Stack(String rig, int up, boolean turned, String... boxes) {}
     private static final Stack[] STACKS = {new Stack("portique_f1", 0, true, "f221", "f221"), new Stack("portique_f1", 4, true, "ds15", "ds210"), new Stack("support_f1_dj", 1, false, "res2"), new Stack("plateau_f1_c", 1, true, "res2"), new Stack("niche_f1_c", 1, false, "f218")};
