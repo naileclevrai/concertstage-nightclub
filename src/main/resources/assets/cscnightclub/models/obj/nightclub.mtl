@@ -194,6 +194,10 @@ newmtl club_plaque_eau
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_plaque_eau
+newmtl club_plaque_service
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_plaque_service
 newmtl club_reflet
 Ka 0 0 0
 Kd 1 1 1
