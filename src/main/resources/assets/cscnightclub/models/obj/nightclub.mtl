@@ -286,6 +286,10 @@ newmtl lueur_club_affiche_1
 Ka 1 1 1
 Kd 1 1 1
 map_Kd cscnightclub:block/lueur_club_affiche_1
+newmtl lueur_club_allume
+Ka 1 1 1
+Kd 1 1 1
+map_Kd cscnightclub:block/lueur_club_allume
 newmtl lueur_club_ambre
 Ka 1 1 1
 Kd 1 1 1
