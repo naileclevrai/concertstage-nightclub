@@ -1,0 +1,1 @@
+{"variants":{"axis=x,lit=false":{"model":"cscnightclub:block/service_plafonnier"},"axis=z,lit=false":{"model":"cscnightclub:block/service_plafonnier","y":90},"axis=x,lit=true":{"model":"cscnightclub:block/service_plafonnier_lit"},"axis=z,lit=true":{"model":"cscnightclub:block/service_plafonnier_lit","y":90}}}
