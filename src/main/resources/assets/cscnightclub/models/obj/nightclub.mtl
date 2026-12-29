@@ -282,6 +282,10 @@ newmtl lueur_club_ambre
 Ka 1 1 1
 Kd 1 1 1
 map_Kd cscnightclub:block/lueur_club_ambre
+newmtl lueur_club_balise
+Ka 1 1 1
+Kd 1 1 1
+map_Kd cscnightclub:block/lueur_club_balise
 newmtl lueur_club_bar
 Ka 1 1 1
 Kd 1 1 1
