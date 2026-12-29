@@ -197,6 +197,20 @@ public final class RigGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "grande", batch = "rig") public static void nothingIsHalfPlaced(GameTestHelper h) {
+        FakePlayer p = player(h);
+        for (String id : new String[]{"portique_f1", "niche_f1_c"}) {
+            Ensemble e = Nightclub.ENSEMBLES.get(id);
+            empty(h);
+            h.setBlock(AT.offset(e.cells.get(e.cells.size() - 1).at()), Blocks.GOLD_BLOCK);
+            h.assertTrue(!click(h, p, e.item, 1, AT.below(), Direction.UP, yaw(e, Direction.NORTH)) && count(h) == 0 && p.getMainHandItem().getCount() == 1, id + " half placed");
+        }
+        empty(h);
+        h.assertTrue(!click(h, p, Nightclub.ITEMS.get("plateau_f1_c"), 1, AT.below(), Direction.UP, 45) && count(h) == 0, "a shelf without walls");
+        empty(h);
+        h.succeed();
+    }
+
     // ---- the real loudspeakers
     private record Stack(String rig, int up, boolean turned, String... boxes) {}
     private static final Stack[] STACKS = {new Stack("portique_f1", 0, true, "f221", "f221"), new Stack("portique_f1", 4, true, "ds15", "ds210"), new Stack("support_f1_dj", 1, false, "res2"), new Stack("plateau_f1_c", 1, true, "res2"), new Stack("niche_f1_c", 1, false, "f218")};
