@@ -249,6 +249,28 @@ public final class RigGameTests {
         h.succeed();
     }
 
+    /** The plain cubes and slabs: no data, no front, and really opaque, so that they hide faces and stop the sound */
+    @GameTest(template = "vide", batch = "rig") public static void solidBlocksAreSolid(GameTestHelper h) {
+        BlockPos a = h.absolutePos(new BlockPos(3, 2, 3));
+        List<String> cubes = new ArrayList<>();
+        int[] slabs = {0};
+        Nightclub.BLOCKS.forEach((id, b) -> {
+            if (b instanceof PartBlock || b instanceof DecorBlock || b instanceof com.cscnightclub.Service || Nightclub.TWINS.containsKey(id)) return;
+            boolean slab = b instanceof net.minecraft.world.level.block.SlabBlock;
+            h.assertTrue(b.getStateDefinition().getPossibleStates().size() <= 128, id + " has too many states");
+            for (BlockState s : b.getStateDefinition().getPossibleStates()) {
+                h.assertTrue(!s.hasBlockEntity(), id + " keeps data");
+                h.assertTrue(!s.getShape(h.getLevel(), a).isEmpty(), id + " cannot be aimed at");
+                boolean full = !slab || s.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.DOUBLE;
+                h.assertTrue(s.isSolidRender(h.getLevel(), a) == full, id + (full ? " does not hide its neighbours: " : " hides too much: ") + s);
+            }
+            if (slab) slabs[0]++;
+            else cubes.add(id);
+        });
+        h.assertTrue(cubes.equals(List.of("laiton_brosse", "laiton_sombre")) && slabs[0] == 2, "unexpected plain blocks: " + cubes + ", " + slabs[0] + " slabs");
+        h.succeed();
+    }
+
     // ---- the real loudspeakers
     private record Stack(String rig, int up, boolean turned, String... boxes) {}
     private static final Stack[] STACKS = {new Stack("portique_f1", 0, true, "f221", "f221"), new Stack("portique_f1", 4, true, "ds15", "ds210"), new Stack("support_f1_dj", 1, false, "res2"), new Stack("plateau_f1_c", 1, true, "res2"), new Stack("niche_f1_c", 1, false, "f218")};
