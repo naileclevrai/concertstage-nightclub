@@ -566,4 +566,5 @@ public final class RigGameTests {
     @GameTest(template = "grande", batch = "enceintes", timeoutTicks = 600) public static void loudspeakersNorth(GameTestHelper h) { loudspeakers(h, Direction.NORTH); }
     @GameTest(template = "grande", batch = "enceintes", timeoutTicks = 600) public static void loudspeakersEast(GameTestHelper h) { loudspeakers(h, Direction.EAST); }
     @GameTest(template = "grande", batch = "enceintes", timeoutTicks = 600) public static void loudspeakersSouth(GameTestHelper h) { loudspeakers(h, Direction.SOUTH); }
+    @GameTest(template = "grande", batch = "enceintes", timeoutTicks = 600) public static void loudspeakersWest(GameTestHelper h) { loudspeakers(h, Direction.WEST); }
 }
