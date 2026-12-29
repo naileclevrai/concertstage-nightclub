@@ -78,6 +78,10 @@ newmtl club_feuille
 Ka 0 0 0
 Kd 1 1 1
 map_Kd cscnightclub:block/club_feuille
+newmtl club_feuille_claire
+Ka 0 0 0
+Kd 1 1 1
+map_Kd cscnightclub:block/club_feuille_claire
 newmtl club_feutre
 Ka 0 0 0
 Kd 1 1 1
