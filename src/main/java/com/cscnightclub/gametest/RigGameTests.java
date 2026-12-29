@@ -211,6 +211,29 @@ public final class RigGameTests {
         h.succeed();
     }
 
+    /** Whatever the wall and the height clicked, the corner shelf goes up at that height, not a block above or below. */
+    @GameTest(template = "grande", batch = "rig") public static void theShelfGoesWhereItIsAimed(GameTestHelper h) {
+        FakePlayer p = player(h);
+        Ensemble e = Nightclub.ENSEMBLES.get("plateau_f1_c");
+        for (Direction front : Direction.Plane.HORIZONTAL)
+            for (int y = 2; y <= 4; y++)
+                for (Object[] c : new Object[][]{{new BlockPos(-2, 0, 0), Direction.EAST}, {new BlockPos(-2, 0, 1), Direction.EAST}, {new BlockPos(0, 0, 2), Direction.NORTH}, {new BlockPos(-1, 0, 2), Direction.NORTH}}) {
+                    empty(h);
+                    for (int k = -4; k <= 4; k++)
+                        for (int up = 0; up < 8; up++) {
+                            h.setBlock(AT.offset(Ensemble.turned(new BlockPos(-2, up, k), front)), Blocks.STONE_BRICKS);
+                            h.setBlock(AT.offset(Ensemble.turned(new BlockPos(k, up, 2), front)), Blocks.STONE_BRICKS);
+                        }
+                    BlockPos want = AT.above(y);
+                    BlockPos out = Ensemble.turned(BlockPos.ZERO.relative((Direction) c[1]), front);
+                    h.assertTrue(click(h, p, e.item, 1, want.offset(Ensemble.turned((BlockPos) c[0], front)), Direction.fromDelta(out.getX(), out.getY(), out.getZ()), yaw(e, front)), "shelf refused at " + y + " " + front);
+                    for (Ensemble.Cell x : e.cells) h.assertTrue(h.getBlockState(want.offset(Ensemble.turned(x.at(), front))).is(x.block()), "aimed at level " + y + " by " + c[0] + ", " + front + ": the shelf is not there");
+                    h.assertTrue(count(h) == e.cells.size(), "something else than one shelf");
+                }
+        empty(h);
+        h.succeed();
+    }
+
     // ---- the real loudspeakers
     private record Stack(String rig, int up, boolean turned, String... boxes) {}
     private static final Stack[] STACKS = {new Stack("portique_f1", 0, true, "f221", "f221"), new Stack("portique_f1", 4, true, "ds15", "ds210"), new Stack("support_f1_dj", 1, false, "res2"), new Stack("plateau_f1_c", 1, true, "res2"), new Stack("niche_f1_c", 1, false, "f218")};
