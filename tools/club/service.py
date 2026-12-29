@@ -1,0 +1,20 @@
+"""service.py : etats, objets et textes de la lumiere de service, et jumeaux de sol. genere.py appelle ecrit() une fois, apres pleins.ecrit().
+Cles lues par Nightclub : « service » = plafonnier, halo ou interrupteur ; pour un sol, « plein », « monstre » faux et « jumeau » = le bloc copie."""
+import modeles_service as S; from outils_club import F
+SOLS = {f'sol_piste_{n}': (f'minecraft:{n}', 'cube', f'minecraft:block/{n}', f + ' (sans apparition)', e + ' (no spawning)') for n, f, e in (
+    ('polished_blackstone', 'Pierre noire polie', 'Polished blackstone'), ('black_concrete', 'Béton noir', 'Black concrete'), ('dark_oak_planks', 'Planches de chêne noir', 'Dark oak planks'), ('gray_concrete', 'Béton gris', 'Gray concrete'), ('polished_deepslate', 'Ardoise des abîmes polie', 'Polished deepslate'))}        # nom du jumeau -> (bloc d'origine, cube ou dalle, modele(s), fr, en)
+def ecrit(modele, j, A, D, N, defs, fr, en, TR):
+    m = lambda x, **k: {'model': f'{N}:block/{x}', **k}
+    def fiche(id, f, e, boites, lum, **k): defs.append({'id': id, 'boites': boites, 'lumiere': lum, 'son': 'metal', 'traversable': k.pop('libre', False), 'porte': False, **k}); fr[f'block.{N}.{id}'], en[f'block.{N}.{id}'] = f, e
+    def butin(id, *x): j(D + f'loot_tables/blocks/{id}.json', {'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'{N}:{id}', **({'functions': list(x)} if x else {})}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+    v = {'false': modele('service_plafonnier', F(S.plafonnier, 0), 'solid'), 'true': modele('service_plafonnier_lit', F(S.plafonnier, 1), 'solid')}
+    j(A + 'blockstates/service_plafonnier.json', {'variants': {f'axis={a},lit={l}': m(n, **({'y': 90} if a == 'z' else {})) for l, n in v.items() for a in 'xz'}}); TR['service_plafonnier'] = {'': F(S.plafonnier, 1).triangles()}; fiche('service_plafonnier', 'Réglette de service', 'Work light strip', [[0, 14.6, 6.8, 16, 16, 9.2]], 15, libre=True, service='plafonnier')
+    v = {'false': modele('service_interrupteur', F(S.interrupteur, 0), 'solid'), 'true': modele('service_interrupteur_lit', F(S.interrupteur, 1), 'solid')}
+    j(A + 'blockstates/service_interrupteur.json', {'variants': {f'facing={d},lit={l}': m(n, **({'y': y} if y else {})) for l, n in v.items() for d, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}}); TR['service_interrupteur'] = {'': F(S.interrupteur, 1).triangles()}; fiche('service_interrupteur', 'Interrupteur de service', 'Work light switch', [[4.6, 3.6, 14, 11.4, 13.2, 16]], 0, libre=True, service='interrupteur')
+    j(A + 'models/block/service_halo.json', {'textures': {'particle': f'{N}:block/club_diffuseur'}}); j(A + 'blockstates/service_halo.json', {'variants': {'': m('service_halo')}}); j(A + 'models/item/service_halo.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{N}:block/lueur_club_service'}}); TR['service_halo'] = {'': 0}; fiche('service_halo', 'Halo de service (invisible)', 'Work light halo (invisible)', [], 15, libre=True, service='halo')
+    for i in ('service_plafonnier', 'service_interrupteur'): j(A + f'models/item/{i}.json', {'parent': f'{N}:block/{i}'})
+    for i in ('service_plafonnier', 'service_interrupteur'): butin(i)
+    for id, (origine, sorte, mod, f, e) in SOLS.items():
+        if sorte == 'cube': j(A + f'blockstates/{id}.json', {'variants': {'': {'model': mod}}}); j(A + f'models/item/{id}.json', {'parent': mod}); butin(id)
+        else: bas, haut, plein = mod; j(A + f'blockstates/{id}.json', {'variants': {'type=bottom': {'model': bas}, 'type=top': {'model': haut}, 'type=double': {'model': plein}}}); j(A + f'models/item/{id}.json', {'parent': bas}); butin(id, {'function': 'minecraft:set_count', 'count': 2, 'add': False, 'conditions': [{'condition': 'minecraft:block_state_property', 'block': f'{N}:{id}', 'properties': {'type': 'double'}}]})
+        fiche(id, f, e, [[0, 0, 0, 16, 16 if sorte == 'cube' else 8, 16]], 0, plein=sorte, monstre=False, jumeau=origine); TR[id] = {'': 12}
