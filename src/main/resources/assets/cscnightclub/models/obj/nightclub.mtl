@@ -318,6 +318,10 @@ newmtl lueur_club_opale
 Ka 1 1 1
 Kd 1 1 1
 map_Kd cscnightclub:block/lueur_club_opale
+newmtl lueur_club_service
+Ka 1 1 1
+Kd 1 1 1
+map_Kd cscnightclub:block/lueur_club_service
 newmtl noir_mat
 Ka 0 0 0
 Kd 1 1 1
