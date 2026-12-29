@@ -156,6 +156,29 @@ public final class RigGameTests {
         h.succeed();
     }
 
+    @GameTest(template = "grande", batch = "rig") public static void itBearsAndStaysOpen(GameTestHelper h) {
+        FakePlayer p = player(h);
+        for (Direction front : Direction.Plane.HORIZONTAL) {
+            for (Object[] t : new Object[][]{{"portique_f1", 3, 16}, {"support_f1_dj", 0, 2}, {"plateau_f1_c", 0, 1}, {"niche_f1_c", 0, 6}}) {
+                empty(h);
+                BlockPos at = put(h, p, (String) t[0], front);
+                int y = (int) t[1], full = 0;
+                BlockPos top = h.absolutePos(at.above(y));
+                h.assertTrue(h.getLevel().getBlockState(top).isFaceSturdy(h.getLevel(), top, Direction.UP), t[0] + " " + front + ": centre of level " + y + " does not bear");
+                h.assertTrue(h.getLevel().getBlockState(top).getShape(h.getLevel(), top).max(Direction.Axis.Y) == 1, t[0] + ": top is not level with the block");
+                for (BlockPos q : BlockPos.betweenClosed(top.offset(-2, 0, -2), top.offset(2, 0, 2))) if (h.getLevel().getBlockState(q).getBlock() instanceof PartBlock && h.getLevel().getBlockState(q).isFaceSturdy(h.getLevel(), q, Direction.UP)) full++;
+                h.assertTrue(full >= (int) t[2], t[0] + " level " + y + ": " + full + " bearing blocks");
+                if (t[0].equals("portique_f1")) {
+                    // the three blocks under the tray and the three above, over the nine central cells and all the way to the open front, stop nobody: air, the steel edge, the grille
+                    for (int up : new int[]{-3, -2, -1, 1, 2, 3})
+                        for (BlockPos q : BlockPos.betweenClosed(-1, 0, -2, 2, 0, 1)) h.assertTrue(h.getBlockState(at.above(y + up).offset(Ensemble.turned(q.immutable(), front))).getCollisionShape(h.getLevel(), top).isEmpty() || q.getX() - q.getZ() < 2 && Math.max(Math.abs(q.getX()), Math.abs(q.getZ())) == 2, "something in the opening at " + q + " +" + up);
+                }
+            }
+        }
+        empty(h);
+        h.succeed();
+    }
+
     // ---- the real loudspeakers
     private record Stack(String rig, int up, boolean turned, String... boxes) {}
     private static final Stack[] STACKS = {new Stack("portique_f1", 0, true, "f221", "f221"), new Stack("portique_f1", 4, true, "ds15", "ds210"), new Stack("support_f1_dj", 1, false, "res2"), new Stack("plateau_f1_c", 1, true, "res2"), new Stack("niche_f1_c", 1, false, "f218")};
