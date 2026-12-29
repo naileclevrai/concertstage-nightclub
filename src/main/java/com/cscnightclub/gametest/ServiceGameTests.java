@@ -119,4 +119,30 @@ public final class ServiceGameTests {
     private static BlockState whole(Block b) { return b instanceof SlabBlock ? b.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE) : b.defaultBlockState(); }
 
     private static boolean spawns(ServerLevel l, BlockPos p, EntityType<?> t) { return NaturalSpawner.isSpawnPositionOk(SpawnPlacements.getPlacementType(t), l, p, t); }
+
+    @GameTest(template = "vide", batch = "service_sol") public static void nothingSpawnsOnTheFloorsOfTheClub(GameTestHelper h) {
+        ServerLevel l = h.getLevel();
+        BlockPos floor = dark(h), p = floor.above();
+        h.assertTrue(!Nightclub.TWINS.isEmpty(), "no floor to try");
+        Nightclub.TWINS.forEach((id, from) -> {
+            Block first = BuiltInRegistries.BLOCK.get(from);
+            h.assertTrue(first != Blocks.AIR, id + " copies nothing: " + from);
+            BlockState a = whole(Nightclub.BLOCKS.get(id)), b = whole(first);
+            for (EntityType<?> t : List.of(EntityType.ZOMBIE, EntityType.SLIME, EntityType.SKELETON, EntityType.CREEPER)) {
+                l.setBlock(floor, b, 3);
+                h.assertTrue(l.getBrightness(LightLayer.BLOCK, p) == 0, "the trial is not in the dark: " + l.getBrightness(LightLayer.BLOCK, p));
+                h.assertTrue(spawns(l, p, t), t + " should spawn on " + from + ": the trial proves nothing (" + l.getBlockState(floor) + ", floor " + l.getBlockState(floor).isValidSpawn(l, floor, t) + ", border " + l.getWorldBorder().isWithinBounds(p) + " " + l.getWorldBorder().getSize() + ", " + SpawnPlacements.getPlacementType(t) + ", " + l.getBlockState(p) + ", " + l.getBlockState(p.above()) + ")");
+                l.setBlock(floor, a, 3);
+                h.assertTrue(!spawns(l, p, t), t + " spawns on " + id);
+            }
+            h.assertTrue(a.getSoundType() == b.getSoundType() && a.getDestroySpeed(l, floor) == b.getDestroySpeed(l, floor) && a.isSolidRender(l, floor) && a.getLightEmission(l, floor) == b.getLightEmission(l, floor), id + " is not the twin of " + from);
+        });
+        // nor on anything else of the club: furniture, steelwork, brass
+        Nightclub.BLOCKS.forEach((id, b) -> {
+            for (BlockState s : b.getStateDefinition().getPossibleStates()) h.assertTrue(!s.isValidSpawn(l, floor, EntityType.ZOMBIE) && !s.isValidSpawn(l, floor, EntityType.SLIME), "a monster spawns on " + s);
+        });
+        l.removeBlock(floor, false);
+        System.out.println("[SERVICE] sols sans monstre : " + Nightclub.TWINS);
+        h.succeed();
+    }
 }
