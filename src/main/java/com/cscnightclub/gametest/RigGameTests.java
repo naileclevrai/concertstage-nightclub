@@ -533,4 +533,33 @@ public final class RigGameTests {
             monitor(h, p, turn + 1);
         });
     }
+
+    /** Under the DJ booth: a bay 9 wide, 2 high, 3 deep, solid floor, open to the east. Two f221 four blocks apart, clear of the walls and of each other. */
+    @GameTest(template = "grande", batch = "enceintes", timeoutTicks = 100) public static void subsUnderTheBooth(GameTestHelper h) {
+        if (!ModList.get().isLoaded("pacraft")) {
+            System.out.println("[F1] PAcraft absent : essai avec les enceintes NON FAIT");
+            h.succeed();
+            return;
+        }
+        FakePlayer p = player(h);
+        empty(h);
+        int y = AT.getY();
+        for (BlockPos r : BlockPos.betweenClosed(4, y, 2, 7, y + 2, 12)) h.setBlock(r, Blocks.STONE_BRICKS);
+        for (BlockPos r : BlockPos.betweenClosed(5, y, 3, 7, y + 1, 11)) h.setBlock(r, Blocks.AIR);
+        BlockPos[] at = {new BlockPos(6, y, 5), new BlockPos(6, y, 9)};
+        for (BlockPos q : at) h.assertTrue(click(h, p, pacraft("f221"), 1, q.below(), Direction.UP, Direction.WEST.toYRot()), "f221 refused under the booth");
+        h.runAfterDelay(20, () -> {
+            for (BlockPos q : at) {
+                BlockState s = h.getBlockState(q);
+                h.assertTrue(BuiltInRegistries.BLOCK.getKey(s.getBlock()).getPath().equals("f221"), "f221 fell under the booth: " + s);
+                h.assertTrue(heading(h, q) == 90, "f221 heads " + heading(h, q) + " under the booth");
+                AABB b = s.getShape(h.getLevel(), h.absolutePos(q)).bounds().move(q);
+                System.out.println("[F1] baie sous la cabine : f221 tient en " + q.toShortString() + ", cap 90, x " + b.minX + " a " + b.maxX + ", y " + b.minY + " a " + b.maxY + ", z " + b.minZ + " a " + b.maxZ);
+                h.assertTrue(b.minX >= 5 && b.maxX <= 8 && b.minZ >= 3 && b.maxZ <= 12 && b.maxY <= y + 2 && (q == at[0] ? b.maxZ <= 7.5 : b.minZ >= 7.5), "f221 cuts the bay " + b);
+            }
+            for (BlockPos q : at) h.assertTrue(p.gameMode.destroyBlock(h.absolutePos(q)) && h.getBlockState(q).isAir(), "f221 cannot be taken back");
+            empty(h);
+            h.succeed();
+        });
+    }
 }
