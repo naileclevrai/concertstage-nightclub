@@ -107,6 +107,23 @@ public final class RigGameTests {
         return at;
     }
 
+    @GameTest(template = "grande", batch = "rig", timeoutTicks = 200) public static void everyPieceComesAndGoesWhole(GameTestHelper h) {
+        FakePlayer p = player(h);
+        for (Ensemble e : Nightclub.ENSEMBLES.values())
+            if (!tooWide(e)) for (Direction front : Direction.Plane.HORIZONTAL)
+                for (int taken : new int[]{0, e.cells.size() / 2, e.cells.size() - 1}) {
+                    empty(h);
+                    BlockPos at = put(h, p, e.id, front);
+                    int others = count(h) - e.cells.size();
+                    h.getLevel().destroyBlock(h.absolutePos(at.offset(Ensemble.turned(e.cells.get(taken).at(), front))), true);
+                    h.assertTrue(count(h) == others, e.id + " " + front + ": " + (count(h) - others) + " cells left behind");
+                    List<ItemEntity> d = drops(h);
+                    h.assertTrue(d.size() == 1 && d.get(0).getItem().is(e.item) && d.get(0).getItem().getCount() == 1, e.id + " " + front + " drops " + d);
+                }
+        empty(h);
+        h.succeed();
+    }
+
     private static boolean tooWide(Ensemble e) { return e.cells.stream().anyMatch(c -> Math.max(Math.abs(c.at().getX()), Math.abs(c.at().getZ())) > SIZE / 2 || c.at().getY() - e.lowest() >= HIGH - AT.getY()); }
 
     // ---- the real loudspeakers
