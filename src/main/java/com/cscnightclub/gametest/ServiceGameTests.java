@@ -95,6 +95,27 @@ public final class ServiceGameTests {
         });
     }
 
+    /** With a short view distance the far end of the building is not even loaded: its lamps follow all the same. */
+    @GameTest(template = "vide", batch = "service_loin", timeoutTicks = 1200) public static void lampsOfUnloadedChunksFollow(GameTestHelper h) {
+        ServerLevel l = h.getLevel();
+        BlockPos one = dark(h).offset(480, 0, 480), far = one.offset(88, 0, 88); // the land around the spawn point never unloads
+        l.setBlock(one, off("service_interrupteur"), 3);
+        l.setBlock(far, off("service_plafonnier"), 3);
+        boolean[] done = {false};
+        h.onEachTick(() -> {
+            if (done[0] || l.getChunkSource().getChunkNow(far.getX() >> 4, far.getZ() >> 4) != null) return;
+            done[0] = true;
+            press(h, one);
+            h.assertTrue(lit(l, far), "the lamp of an unloaded chunk stayed dark");
+            press(h, one);
+            h.assertTrue(!lit(l, far), "the lamp of an unloaded chunk stayed lit");
+            System.out.println("[SERVICE] lampe d'un morceau de map decharge : allumee puis eteinte");
+            l.removeBlock(far, false);
+            l.removeBlock(one, false);
+            h.succeed();
+        });
+    }
+
     private static BlockState whole(Block b) { return b instanceof SlabBlock ? b.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE) : b.defaultBlockState(); }
 
     private static boolean spawns(ServerLevel l, BlockPos p, EntityType<?> t) { return NaturalSpawner.isSpawnPositionOk(SpawnPlacements.getPlacementType(t), l, p, t); }
