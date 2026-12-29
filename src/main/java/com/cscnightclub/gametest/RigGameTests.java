@@ -562,4 +562,6 @@ public final class RigGameTests {
             h.succeed();
         });
     }
+
+    @GameTest(template = "grande", batch = "enceintes", timeoutTicks = 600) public static void loudspeakersNorth(GameTestHelper h) { loudspeakers(h, Direction.NORTH); }
 }
