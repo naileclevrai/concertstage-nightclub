@@ -408,6 +408,23 @@ public final class RigGameTests {
 
     private static Direction heads(int cap) { return Direction.from2DDataValue(cap / 90 + 2); }
 
+    @GameTest(template = "grande", batch = "plan", timeoutTicks = 1200) public static void everyBoxOfThePlanStands(GameTestHelper h) throws java.io.IOException {
+        String file = System.getProperty("cscnightclub.plan");
+        if (!ModList.get().isLoaded("pacraft") || file == null) {
+            System.out.println("[PLAN] essai NON FAIT");
+            h.succeed();
+            return;
+        }
+        com.google.gson.JsonObject plan = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(java.nio.file.Path.of(file))).getAsJsonObject();
+        List<com.google.gson.JsonObject> boxes = new ArrayList<>(), spots = new ArrayList<>();
+        plan.getAsJsonArray("enceintes").forEach(x -> boxes.add(x.getAsJsonObject()));
+        boxes.removeIf(b -> !List.of("pacraft:f221", "pacraft:ds15", "pacraft:ds210", "pacraft:res2", "pacraft:f218").contains(b.get("modele").getAsString()));
+        boxes.sort(java.util.Comparator.comparingInt(b -> num(b, "y")));
+        plan.getAsJsonArray("rig_f1").forEach(x -> spots.add(x.getAsJsonObject()));
+        plan.getAsJsonArray("niches_subs").forEach(x -> spots.add(x.getAsJsonObject()));
+        spot(h, player(h), spots, boxes, 0);
+    }
+
     private static void spot(GameTestHelper h, FakePlayer p, List<com.google.gson.JsonObject> spots, List<com.google.gson.JsonObject> boxes, int n) {
         empty(h);
         if (n == spots.size()) {
