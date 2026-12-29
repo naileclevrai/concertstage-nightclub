@@ -145,4 +145,22 @@ public final class ServiceGameTests {
         System.out.println("[SERVICE] sols sans monstre : " + Nightclub.TWINS);
         h.succeed();
     }
+
+    @GameTest(template = "vide", batch = "service_etats") public static void serviceBlocksAreLight(GameTestHelper h) {
+        BlockPos a = h.absolutePos(new BlockPos(3, 2, 3));
+        int[] n = {0};
+        Nightclub.BLOCKS.forEach((id, b) -> {
+            if (!(b instanceof Service)) return;
+            n[0]++;
+            h.assertTrue(!b.defaultBlockState().getValue(Service.LIT), id + " comes lit");
+            for (BlockState s : b.getStateDefinition().getPossibleStates()) {
+                h.assertTrue(!s.hasBlockEntity() && !s.isSolidRender(h.getLevel(), a) && s.getCollisionShape(h.getLevel(), a).isEmpty(), id + " is in the way: " + s);
+                h.assertTrue(s.getShape(h.getLevel(), a).isEmpty() == id.equals("service_halo"), id + ": wrong outline");
+                h.assertTrue(s.getLightEmission(h.getLevel(), a) == (s.getValue(Service.LIT) && !id.equals("service_interrupteur") ? 15 : 0), id + ": wrong light: " + s);
+            }
+        });
+        h.assertTrue(n[0] == 3 && Nightclub.BLOCKS.get("service_halo").defaultBlockState().canBeReplaced(), n[0] + " service blocks");
+        h.assertTrue(Nightclub.BLOCKS.containsKey("balise_sol") && Nightclub.BLOCKS.get("balise_sol").defaultBlockState().getLightEmission(h.getLevel(), a) == 2, "balise_sol should give 2");
+        h.succeed();
+    }
 }
